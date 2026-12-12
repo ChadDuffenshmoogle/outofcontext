@@ -1,3 +1,4 @@
+export type { FixyConfig, FixyPlayerState, FixyReveal, FixyResultStory } from './fixy';
 export type { StoryConfig, StoryPlayerState } from './story';
 export type { ComicConfig } from './comic';
 export type { DrawConfig } from './draw';

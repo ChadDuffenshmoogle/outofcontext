@@ -8,6 +8,7 @@ import settings from '../locales/en/settings.json';
 import notFound from '../locales/en/notFound.json';
 import gameList from '../locales/en/gameList.json';
 import gameCommon from '../locales/en/game-common.json';
+import gameFixy from '../locales/en/game-fixy.json';
 import gameStory from '../locales/en/game-story.json';
 import gameComic from '../locales/en/game-comic.json';
 import gameDraw from '../locales/en/game-draw.json';
@@ -32,6 +33,7 @@ export const en = {
   notFound,
   gameList,
   'game-common': gameCommon,
+  'game-fixy': gameFixy,
   'game-story': gameStory,
   'game-comic': gameComic,
   'game-draw': gameDraw,

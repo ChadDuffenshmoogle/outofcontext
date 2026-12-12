@@ -11,6 +11,7 @@ import { GameWaiting } from './shared/GameWaiting';
 
 // Lazy game entrypoints: only the chunk for the game actually being played is downloaded.
 const GAME_COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
+  fixy: lazy(() => import('./fixy/FixyGame')),
   story: lazy(() => import('./story/StoryGame')),
   comic: lazy(() => import('./comic/ComicGame')),
   draw: lazy(() => import('./draw/DrawGame')),

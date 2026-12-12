@@ -4,6 +4,7 @@ import * as Persistence from './Persistence.js';
 import { Game } from './games/game.js';
 import type { ResolvedGameConfig } from './games/game.js';
 import { Story } from './games/story.js';
+import { Fixy } from './games/fixy.js';
 import { Comic } from './games/comic.js';
 import { Draw } from './games/draw.js';
 import { Assassin } from './games/assassin.js';
@@ -64,6 +65,7 @@ const CODE_LENGTH = 4;
 const CODE_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789'.split('');
 
 const GAMES: Record<string, GameConstructor | undefined> = {
+  fixy: Fixy,
   story: Story,
   comic: Comic,
   draw: Draw,

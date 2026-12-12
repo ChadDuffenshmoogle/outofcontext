@@ -1,3 +1,17 @@
+# Fixy Raconteur
+
+A fork of [Out of Context](https://github.com/Meshiest/outofcontext) that adds **Fixy Raconteur**:
+everyone starts a story, the stories rotate one seat per round, and on your turn you see the whole
+story and can add up to 500 characters anywhere in it - but never delete anyone else's words, and your
+own lock once you submit. Settings: rounds, turn time (longer stories get extra reading time), word
+limit, character limit. At the end every story replays round by round on every screen at once, then
+all stories are listed with copy buttons.
+
+Code: `core/games/fixy.ts` (server rules), `client/src/games/fixy/` (screens),
+`client/src/locales/en/game-fixy.json` (all wording).
+
+---
+
 # Out Of Context Party Games
 
 Online multiplayer party games - join a lobby with a 4-character code and play collaborative,

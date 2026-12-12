@@ -1,3 +1,5 @@
+import type { FixyReveal } from './games/fixy';
+
 /** Lobby states as used by Lobby.lobbyState */
 export type LobbyState = 'WAITING' | 'PLAYING';
 
@@ -39,6 +41,8 @@ export interface GameState {
   /** Reaction id -> per-chain count. */
   reactions?: Record<string, number[]>;
   isComplete?: boolean;
+  /** Fixy Raconteur: the shared reveal step every client is animating right now. */
+  fixyReveal?: FixyReveal;
 }
 
 /** Base player state (maps to Game.getPlayerState()) */
@@ -48,7 +52,7 @@ export interface PlayerState {
 }
 
 /** Game identifier keys matching gameInfo.ts keys and GAMES in core/Lobby.ts */
-export type GameId = 'story' | 'comic' | 'draw' | 'redacted' | 'recipe' | 'assassin';
+export type GameId = 'fixy' | 'story' | 'comic' | 'draw' | 'redacted' | 'recipe' | 'assassin';
 
 /** Config field types used in gameInfo.ts */
 export type ConfigFieldType = 'int' | 'bool' | 'list';

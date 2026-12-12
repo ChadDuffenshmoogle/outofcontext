@@ -9,6 +9,43 @@ import type { GameMeta } from '@shared/types';
  * means adding the matching locale entry; a coverage test fails when one is missing.
  */
 const GAMES = {
+  fixy: {
+    config: {
+      players: { type: 'int', min: 2, max: 64, defaults: '#numPlayers' },
+      numRounds: { type: 'int', min: 2, max: 64, defaults: '#numPlayers' },
+      timeLimit: {
+        type: 'list', defaults: 'min2',
+        options: [
+          { name: 'none', value: 0 },
+          { name: 'sec30', value: 30 },
+          { name: 'min1', value: 60 },
+          { name: 'min2', value: 120 },
+          { name: 'min3', value: 180 },
+          { name: 'min5', value: 300 },
+        ],
+      },
+      wordLimit: {
+        type: 'list', defaults: 'none',
+        options: [
+          { name: 'none', value: 0 },
+          { name: 'w10', value: 10 },
+          { name: 'w25', value: 25 },
+          { name: 'w50', value: 50 },
+          { name: 'w100', value: 100 },
+        ],
+      },
+      charLimit: {
+        type: 'list', defaults: 'c500',
+        options: [
+          { name: 'c100', value: 100 },
+          { name: 'c200', value: 200 },
+          { name: 'c300', value: 300 },
+          { name: 'c500', value: 500 },
+        ],
+      },
+      anonymous: { type: 'bool', defaults: 'false' },
+    },
+  },
   story: {
     config: {
       players: { type: 'int', min: 2, max: 256, defaults: '#numPlayers' },

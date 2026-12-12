@@ -24,6 +24,12 @@ export interface ResolvedGameConfig {
   numSteps: number;
   numWords: number;
   numLinks: number;
+  /** Fixy Raconteur: how many rounds each story is passed around for. */
+  numRounds: number;
+  /** Fixy Raconteur: max words a player may add per turn (0 = no word limit). */
+  wordLimit: number;
+  /** Fixy Raconteur: max characters a player may add per turn (never above 500). */
+  charLimit: number;
   contextLen: number;
   anonymous: boolean;
   colors: boolean;

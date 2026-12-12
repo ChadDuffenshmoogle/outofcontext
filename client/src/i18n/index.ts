@@ -23,6 +23,7 @@ const ns = [
   'notFound',
   'gameList',
   'game-common',
+  'game-fixy',
   'game-story',
   'game-comic',
   'game-draw',

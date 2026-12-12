@@ -58,6 +58,7 @@ export const SERVER_EVENT_NAMES = [
   // themselves ride along with game:info; this is purely the "it just happened" signal.
   'game:reaction',
   'story:result',
+  'fixy:result',
   'comic:result',
   'draw:result',
   'redacted:result',
@@ -72,6 +73,9 @@ export type ServerEventName = (typeof SERVER_EVENT_NAMES)[number];
  */
 export const GAME_MESSAGE_TYPES = [
   'chain:react',
+  'fixy:submit',
+  'fixy:done',
+  'fixy:result',
   'story:line',
   'story:done',
   'story:result',
