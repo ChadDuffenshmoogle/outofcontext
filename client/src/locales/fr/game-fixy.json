@@ -3,13 +3,13 @@
   "subtitle": "Write Anywhere",
   "difficulty": "Simple",
   "description": "Pass stories around and slip your words in anywhere, but never take anyone's out.",
-  "more": "Everyone starts a story, then the stories rotate one seat each round. On your turn you see the whole story and can add text anywhere: the start, the end, the middle of a sentence, even the middle of a word. You can never delete anyone else's words, and once you submit, yours are locked too. Text that is new since you last saw the story is highlighted. At the end, every story replays round by round on every screen at the same time.",
+  "more": "Everyone starts a story, then the stories rotate one seat each round. On your turn you see the whole story and can add text anywhere: the start, the end, the middle of a sentence, even the middle of a word. You can never delete anyone else's words, and once you submit, yours are locked too. Text that is new since you last saw the story is highlighted. At the end, the host plays each story's replay for everyone at once - or turn replays off to go straight to the stories.",
   "howTo": [
     "Everyone writes the opening of their own story",
     "Each round, the stories move one player along",
     "On your turn, click anywhere in the story and type to add to it - you can't delete anyone else's words",
     "Submit before the timer runs out; whatever you've typed is sent automatically when it does",
-    "At the end, watch every story replay together, then copy the ones you like"
+    "At the end, the host plays each story's replay for everyone, then everyone can copy the stories"
   ],
   "playTime": "10-20m",
   "startStory": "Start your story",
@@ -96,6 +96,18 @@
       "name": "Hide Authors",
       "text": "Anonymous",
       "info": "Whether names are shown in the replay and results."
+    },
+    "replay": {
+      "name": "Replay",
+      "text": "Replay",
+      "info": "Replay each story round by round before the results. The host presses Play for each one."
     }
-  }
+  },
+  "readyHost": "Press Play to reveal this story to everyone",
+  "readyWaiting": "Waiting for the host to play this story",
+  "play": "Play",
+  "playNext": "Play Story {{index}}",
+  "showAllStories": "Show All Stories",
+  "skipToAll": "Skip to All Stories",
+  "waitingForHost": "Waiting for the host"
 }
