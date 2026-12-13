@@ -194,7 +194,7 @@ export function FixyEditor({
         </span>
         <span className="text-text-muted">
           {t('charCount', { count: chars, limit: charLimit })}
-          {wordLimit > 0 && ` · ${t('wordCount', { count: words, limit: wordLimit })}`}
+          {wordLimit > 0 && ` - ${t('wordCount', { count: words, limit: wordLimit })}`}
         </span>
       </div>
 
