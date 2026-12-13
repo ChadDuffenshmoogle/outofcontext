@@ -43,6 +43,12 @@ function pickExample(previous: number): number {
 }
 
 const HOLD_MS = 3500;
+/**
+ * Examples whose rounds by A, B and C type at roughly real typing speed, because the edits are too
+ * intricate to follow at the normal pace (the nonsense story). Toby's own round stays quick.
+ */
+const REAL_TIME_EXAMPLES = new Set([9]);
+const REAL_TIME_MS_PER_CHAR = 110;
 
 /**
  * A looping example of the end-of-game replay, shown in the lobby and on the game list: four made-up
@@ -89,7 +95,12 @@ export function FixyPreview() {
   const roundChars = segments
     .filter((s) => s.round === round)
     .reduce((n, s) => n + s.text.length, 0);
-  const stepMs = Math.min(10000, Math.max(2500, 1500 + roundChars * 35));
+  const writer = (EXAMPLE_WRITERS[example] ?? DEFAULT_WRITERS)[round];
+  const realTime = REAL_TIME_EXAMPLES.has(example) && writer !== 3;
+  const msPerChar = realTime ? REAL_TIME_MS_PER_CHAR : undefined;
+  const stepMs = realTime
+    ? roundChars * REAL_TIME_MS_PER_CHAR + 2500
+    : Math.min(10000, Math.max(2500, 1500 + roundChars * 35));
 
   useEffect(() => {
     const wait = round === lastRound ? stepMs + HOLD_MS : stepMs;
@@ -116,6 +127,7 @@ export function FixyPreview() {
         round={round}
         playing
         stepMs={stepMs}
+        msPerChar={msPerChar}
         stepKey={`${loop}:${round}`}
         nameTable={nameTable}
       />
