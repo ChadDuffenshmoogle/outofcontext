@@ -47,8 +47,8 @@ Code: `core/games/fixy.ts` (server rules), `client/src/games/fixy/` (screens),
 ## The example replay (lobby and How to Play)
 
 Shown right under the game's one-line description in the lobby and on the How to Play page. It
-loops: a random example each time, never the same one twice in a row. A small, subtle pause button
-sits beside it.
+loops: a random example each time, never the same one twice in a row. Small, subtle pause and next
+buttons sit beside it (next skips to another random example).
 
 Example stories must follow all of these:
 
