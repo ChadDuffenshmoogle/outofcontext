@@ -9,15 +9,15 @@ import { AnimatedStory } from './AnimatedStory';
  * says who wrote it. The words live in the locale file (`preview.examples.e1` ... `e10`, same order).
  */
 const EXAMPLE_ROUNDS: number[][] = [
-  [0, 2, 0, 1, 0, 3, 0],
-  [0, 2, 0, 1, 0, 3, 0],
-  [0, 2, 0, 1, 0, 3],
-  [0, 2, 0, 1, 0, 3, 0],
+  [0, 1, 0, 2, 0, 3, 0],
   [0, 2, 0, 1, 0, 3, 0],
   [0, 1, 0, 2, 0, 3],
+  [0, 1, 0, 2, 0, 3, 0],
   [0, 1, 0, 3, 0, 2, 0],
   [0, 1, 0, 2, 0, 3],
-  [0, 3, 0, 1, 0, 2, 0],
+  [0, 1, 0, 2, 0, 3, 0],
+  [0, 1, 0, 2, 0, 3],
+  [0, 2, 0, 3, 0, 1, 0],
   [0, 1, 0, 2, 0, 3],
 ];
 
@@ -34,7 +34,8 @@ const HOLD_MS = 3500;
 /**
  * A looping example of the end-of-game replay, shown in the lobby and on the game list: four made-up
  * players build one of ten short stories over four rounds. Nothing is a plain append: the second
- * player inserts mid-sentence, the third mid-word, and the fourth (always Toby) adds his messy,
+ * player inserts mid-sentence, the third splits a word apart (so the
+ * same result could not be made by typing at a word edge), and the fourth (always Toby) adds his messy,
  * cheerful aside, often in the middle of the story. Runs entirely on this
  * screen; nothing is sent to the server.
  */
