@@ -5,8 +5,8 @@ import type { FixyAuthoredSegment } from '@shared/games/fixy';
 import { AnimatedStory } from './AnimatedStory';
 
 /**
- * The round of each piece of each example story, in order. Player N writes round N, so this also
- * says who wrote it. The words live in the locale file (`preview.examples.e1` ... `e10`, same order).
+ * The round of each piece of each example story, in order. EXAMPLE_WRITERS says who writes each
+ * round. The words live in the locale file (`preview.examples.e1` ... `e10`, same order).
  */
 const EXAMPLE_ROUNDS: number[][] = [
   [0, 1, 2, 1, 0, 2, 0, 0, 3, 0],
@@ -18,8 +18,15 @@ const EXAMPLE_ROUNDS: number[][] = [
   [0, 1, 0, 2, 0, 0, 3],
   [0, 1, 0, 2, 0, 0, 3, 0],
   [0, 2, 0, 0, 1, 3, 0, 3],
-  [0, 1, 0, 0, 2, 0, 3],
+  [1, 0, 3, 0, 1, 0, 1, 0, 1, 3, 1, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
 ];
+
+/**
+ * Who writes each round, by example (player 0-2 = the A, B and C names, 3 = Toby). Normally players
+ * go in order; in the last example Toby opens with nonsense and the other three make it make sense.
+ */
+const DEFAULT_WRITERS = [0, 1, 2, 3];
+const EXAMPLE_WRITERS: Record<number, number[]> = { 9: [3, 0, 1, 2] };
 
 function pickExample(previous: number): number {
   if (EXAMPLE_ROUNDS.length < 2) return 0;
@@ -56,7 +63,7 @@ export function FixyPreview() {
     () =>
       EXAMPLE_ROUNDS[example].map((round, i) => ({
         text: texts[i] ?? '',
-        author: `preview-${round}`,
+        author: `preview-${(EXAMPLE_WRITERS[example] ?? DEFAULT_WRITERS)[round]}`,
         round,
       })),
     [example, texts],
