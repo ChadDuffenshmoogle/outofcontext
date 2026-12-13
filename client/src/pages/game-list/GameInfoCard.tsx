@@ -12,6 +12,7 @@ import {
 import { Accordion, AccordionItem } from '@/components/ui/Accordion/Accordion';
 import { configCopy, gameCopy, gameCopyList } from '@/lib/gameCopy';
 import { GameMetaRow } from './GameMetaRow';
+import { FixyPreview } from '@/games/fixy/FixyPreview';
 
 export interface GameInfoCardProps {
   /** The gameInfo key (e.g. "story"). Selects the game's locale namespace and tags the card. */
@@ -37,6 +38,11 @@ export function GameInfoCard({ gameKey, meta, className }: GameInfoCardProps) {
         <CardHeader className="text-center">{gameCopy(i18n, gameKey, 'title')}</CardHeader>
         {subtitle && <CardMeta className="text-center">{subtitle}</CardMeta>}
         <CardDescription>{gameCopy(i18n, gameKey, 'description')}</CardDescription>
+        {gameKey === 'fixy' && (
+          <div className="mt-3">
+            <FixyPreview />
+          </div>
+        )}
       </CardContent>
 
       <div className="px-4 pb-3">
