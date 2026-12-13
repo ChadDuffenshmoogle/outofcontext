@@ -10,15 +10,15 @@ import { AnimatedStory } from './AnimatedStory';
  */
 const EXAMPLE_ROUNDS: number[][] = [
   [0, 1, 0, 2, 0, 3, 0],
-  [0, 2, 0, 1, 0, 3, 0],
-  [0, 1, 0, 2, 0, 3],
-  [0, 1, 0, 2, 0, 3, 0],
+  [0, 2, 0, 1, 0, 3, 0, 1, 0],
+  [0, 1, 0, 3, 0, 1, 0, 2, 3, 0, 2, 0, 1, 3, 0, 2, 0, 1, 0, 2, 3, 0],
+  [0, 1, 0, 2, 0, 3, 0, 1, 0],
   [0, 1, 0, 3, 0, 2, 0],
-  [0, 1, 0, 2, 0, 3],
+  [0, 2, 0, 1, 3, 0, 2, 0],
   [0, 1, 0, 2, 0, 3, 0],
-  [0, 1, 0, 2, 0, 3],
-  [0, 2, 0, 3, 0, 1, 0],
-  [0, 1, 0, 2, 0, 3],
+  [0, 1, 0, 2, 0, 3, 0],
+  [0, 2, 0, 3, 0, 1, 3, 0],
+  [0, 1, 0, 3, 0, 2, 0],
 ];
 
 function pickExample(previous: number): number {
@@ -28,15 +28,15 @@ function pickExample(previous: number): number {
   return next;
 }
 
-const STEP_MS = 3200;
 const HOLD_MS = 3500;
 
 /**
  * A looping example of the end-of-game replay, shown in the lobby and on the game list: four made-up
  * players build one of ten short stories over four rounds. Nothing is a plain append: the second
  * player inserts mid-sentence, the third splits a word apart (so the
- * same result could not be made by typing at a word edge), and the fourth (always Toby) adds his messy,
- * cheerful aside, often in the middle of the story. Runs entirely on this
+ * same result could not be made by typing at a word edge), and the fourth (always Toby) drops his messy,
+ * cheerful asides into the middle of the story. Players sometimes make several insertions in one
+ * turn; in the ferry story every player after the first makes four. Runs entirely on this
  * screen; nothing is sent to the server.
  */
 export function FixyPreview() {
@@ -69,8 +69,14 @@ export function FixyPreview() {
   // Step through the rounds, hold the finished story, then start over.
   const [round, setRound] = useState(0);
   const [loop, setLoop] = useState(0);
+  // Same pacing as the real replay: longer rounds get longer steps, so big turns don't rush.
+  const roundChars = segments
+    .filter((s) => s.round === round)
+    .reduce((n, s) => n + s.text.length, 0);
+  const stepMs = Math.min(10000, Math.max(2500, 1500 + roundChars * 35));
+
   useEffect(() => {
-    const wait = round === lastRound ? STEP_MS + HOLD_MS : STEP_MS;
+    const wait = round === lastRound ? stepMs + HOLD_MS : stepMs;
     const id = setTimeout(() => {
       if (round >= lastRound) {
         setRound(0);
@@ -81,7 +87,7 @@ export function FixyPreview() {
       }
     }, wait);
     return () => clearTimeout(id);
-  }, [round, lastRound]);
+  }, [round, lastRound, stepMs]);
 
   return (
     <div className="text-left">
@@ -93,7 +99,7 @@ export function FixyPreview() {
         segments={segments.filter((s) => s.round <= round)}
         round={round}
         playing
-        stepMs={STEP_MS}
+        stepMs={stepMs}
         stepKey={`${loop}:${round}`}
         nameTable={nameTable}
       />
