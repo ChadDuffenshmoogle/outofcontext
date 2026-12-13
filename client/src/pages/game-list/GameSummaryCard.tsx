@@ -3,6 +3,7 @@ import type { GameMeta } from '@shared/types';
 import { cn } from '@/components/lib/cn';
 import { gameCopy } from '@/lib/gameCopy';
 import { GameMetaRow } from './GameMetaRow';
+import { GameTitle } from '@/games/shared/GameTitle';
 
 export interface GameSummaryCardProps {
   /** The gameInfo key (e.g. "story"), passed back on select and selecting its locale namespace. */
@@ -37,7 +38,7 @@ export function GameSummaryCard({ gameKey, meta, selected, onSelect }: GameSumma
       )}
     >
       <span className="block font-display text-xl leading-tight text-text">
-        {gameCopy(i18n, gameKey, 'title')}
+        <GameTitle gameKey={gameKey} />
       </span>
       {subtitle && (
         <span className="mt-0.5 block font-sans text-sm italic text-text-muted">{subtitle}</span>
