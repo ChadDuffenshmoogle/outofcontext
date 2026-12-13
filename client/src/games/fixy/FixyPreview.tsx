@@ -25,8 +25,8 @@ function pickExample(previous: number): number {
 
 /**
  * A looping example of the end-of-game replay, shown in the lobby and on the game list: four made-up
- * players build one of the example stories over four rounds, then a new random one starts. A small
- * button pauses it. Runs entirely on this screen; nothing is sent to the server. The data is in
+ * players build one of the example stories over four rounds, then a new random one starts. Two
+ * small buttons pause it and skip to another example. Runs entirely on this screen; nothing is sent to the server. The data is in
  * previewExamples.ts and the locale file; the rules the examples follow are in
  * docs/fixy-raconteur.md.
  */
@@ -97,6 +97,17 @@ export function FixyPreview() {
     }
   }, [paused, stepElapsed, waitMs, round, lastRound]);
 
+  // Skip straight to another random example.
+  const next = () => {
+    setStepElapsed(0);
+    setRound(0);
+    setLoop((n) => n + 1);
+    setExample((e) => pickExample(e));
+  };
+
+  const controlClass =
+    'flex size-6 items-center justify-center rounded-full text-text-muted opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100';
+
   return (
     <div className="text-left">
       <Divider>{t('preview.title')}</Divider>
@@ -109,7 +120,7 @@ export function FixyPreview() {
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? t('preview.resume') : t('preview.pause')}
           title={paused ? t('preview.resume') : t('preview.pause')}
-          className="flex size-6 items-center justify-center rounded-full text-text-muted opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+          className={controlClass}
         >
           {paused ? (
             <Icon name="play" size="sm" />
@@ -119,6 +130,18 @@ export function FixyPreview() {
               <span className="block h-3 w-[3px] rounded-sm bg-current" />
             </span>
           )}
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label={t('preview.next')}
+          title={t('preview.next')}
+          className={`-ml-1 ${controlClass}`}
+        >
+          <span aria-hidden className="flex items-center">
+            <Icon name="play" size="sm" />
+            <span className="-ml-0.5 block h-3 w-[2px] rounded-sm bg-current" />
+          </span>
         </button>
       </div>
       <AnimatedStory
