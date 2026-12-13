@@ -13,7 +13,6 @@ import { gameCopy } from '@/lib/gameCopy';
 import { LobbyHeader } from './LobbyHeader';
 import { GameSelector } from './GameSelector';
 import { GameConfigPanel } from './GameConfigPanel';
-import { FixyPreview } from '@/games/fixy/FixyPreview';
 import { StartGameButton } from './StartGameButton';
 import { LobbyPlayerList } from './LobbyPlayerList';
 import { GAME_COLUMN_DESKTOP, LOBBY_COLUMN } from './layout';
@@ -83,8 +82,6 @@ export function LobbyWaiting({ lobbyInfo, playerId, code }: LobbyWaitingProps) {
           </div>
         </div>
       )}
-
-      {lobbyInfo.game === 'fixy' && <FixyPreview />}
 
       {!isAdmin && gameMeta && (
         <div>
