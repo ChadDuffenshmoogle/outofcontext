@@ -495,6 +495,7 @@
       ]
     },
     "pause": "Pause example",
-    "resume": "Play example"
+    "resume": "Play example",
+    "next": "Next example"
   }
 }
