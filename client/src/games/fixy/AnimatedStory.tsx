@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { FixyAuthoredSegment } from '@shared/games/fixy';
 import { AuthorLegend } from './AuthorLegend';
-import { authorsOf, authorTint } from './authorColors';
+import { authorsOf, authorTint, colorOrder } from './authorColors';
 
 /**
  * A thin text caret that blinks on and off. It takes up no width, so it never pushes text apart or
@@ -68,6 +68,7 @@ export function AnimatedStory({
     ? Math.min(newChars, Math.floor(((now - startedAt) / typingMs) * newChars))
     : 0;
   const authors = authorsOf(segments);
+  const order = colorOrder(nameTable, segments);
 
   // The caret sits where typing is happening: in the first new piece not fully typed yet, or after
   // the last new piece once everything is typed. It keeps blinking there until the step ends.
@@ -94,7 +95,7 @@ export function AnimatedStory({
     // Nothing at all for an insertion that has not started typing, and no rounded corners or
     // outlines anywhere: a break in the highlight would give away where text is about to appear.
     if (!text && i !== caretAt) return null;
-    const authorIndex = authors.indexOf(s.author);
+    const authorIndex = s.author ? order.indexOf(s.author) : -1;
     return (
       <span
         key={i}
@@ -111,7 +112,7 @@ export function AnimatedStory({
       <div className="story-body whitespace-pre-wrap break-words rounded-md border border-border bg-surface p-4 text-[18px] leading-[1.65] [overflow-wrap:anywhere]">
         {pieces}
       </div>
-      <AuthorLegend authors={authors} nameTable={nameTable} />
+      <AuthorLegend authors={authors} order={order} nameTable={nameTable} />
     </>
   );
 }
