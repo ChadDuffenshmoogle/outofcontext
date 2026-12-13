@@ -38,10 +38,13 @@ const HOLD_MS = 3500;
  */
 export function FixyPreview() {
   const { t } = useTranslation('game-fixy');
-  const names = t('preview.names', { returnObjects: true }) as string[];
   // A random example on every loop, never the same one twice in a row.
   const [example, setExample] = useState(() => pickExample(-1));
   const texts = t(`preview.examples.e${example + 1}` as 'preview.examples.e1', {
+    returnObjects: true,
+  }) as string[];
+  // Each example has its own A, B and C players; the fourth is always Toby.
+  const names = t(`preview.names.e${example + 1}` as 'preview.names.e1', {
     returnObjects: true,
   }) as string[];
 
