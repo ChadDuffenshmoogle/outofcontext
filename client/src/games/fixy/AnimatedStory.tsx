@@ -3,13 +3,15 @@ import type { FixyAuthoredSegment } from '@shared/games/fixy';
 import { AuthorLegend } from './AuthorLegend';
 import { authorsOf, authorTint } from './authorColors';
 
-/** A thin text caret that blinks on and off. */
+/**
+ * A thin text caret that blinks on and off. It takes up no width, so it never pushes text apart or
+ * leaves a notch in the highlight when it blinks off.
+ */
 function Caret() {
   return (
-    <span
-      aria-hidden
-      className="mx-px inline-block h-[1.1em] w-[2px] animate-[ooc-caret-blink_1s_infinite] bg-text align-[-0.2em]"
-    />
+    <span aria-hidden className="relative inline-block w-0 align-baseline">
+      <span className="absolute -left-px -top-[0.95em] h-[1.15em] w-[2px] animate-[ooc-caret-blink_1s_infinite] bg-text" />
+    </span>
   );
 }
 
@@ -89,11 +91,13 @@ export function AnimatedStory({
       text = s.text.slice(0, Math.max(0, budget));
       budget -= s.text.length;
     }
+    // Nothing at all for an insertion that has not started typing, and no rounded corners or
+    // outlines anywhere: a break in the highlight would give away where text is about to appear.
+    if (!text && i !== caretAt) return null;
     const authorIndex = authors.indexOf(s.author);
     return (
       <span
         key={i}
-        className={isNew ? 'rounded-sm outline outline-1 outline-text/30' : 'rounded-sm'}
         style={authorIndex >= 0 ? { backgroundColor: authorTint(authorIndex) } : undefined}
       >
         {text}
