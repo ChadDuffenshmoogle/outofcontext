@@ -18,12 +18,13 @@ const EXAMPLE_ROUNDS: number[][] = [
   [0, 1, 0, 2, 0, 0, 3],
   [0, 1, 0, 2, 0, 0, 3, 0],
   [0, 2, 0, 0, 1, 3, 0, 3],
-  [1, 0, 3, 0, 1, 0, 1, 0, 1, 3, 1, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 1, 0, 1, 0, 1, 0, 1, 0, 2, 0, 2, 0, 2, 0, 2, 0, 3, 0, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0],
 ];
 
 /**
  * Who writes each round, by example (player 0-2 = the A, B and C names, 3 = Toby). Normally players
- * go in order; in the last example Toby opens with nonsense and the other three make it make sense.
+ * go in order; in the last example Toby opens with a long keyboard-mash of nonsense and punctuation, and the
+ * other three insert around every character of it until it reads as a real story.
  */
 const DEFAULT_WRITERS = [0, 1, 2, 3];
 const EXAMPLE_WRITERS: Record<number, number[]> = { 9: [3, 0, 1, 2] };
