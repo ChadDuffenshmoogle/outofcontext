@@ -93,12 +93,68 @@
   "preview": {
     "title": "Example Replay",
     "caption": "Four made-up players",
-    "names": [
-      "Ava",
-      "Ben",
-      "Cleo",
-      "Dev"
-    ],
+    "names": {
+      "e1": [
+        "Ava",
+        "Ben",
+        "Cleo",
+        "Toby"
+      ],
+      "e2": [
+        "Amir",
+        "Bea",
+        "Cal",
+        "Toby"
+      ],
+      "e3": [
+        "Anya",
+        "Bruno",
+        "Celeste",
+        "Toby"
+      ],
+      "e4": [
+        "Arlo",
+        "Bianca",
+        "Cyrus",
+        "Toby"
+      ],
+      "e5": [
+        "Aisha",
+        "Benji",
+        "Clara",
+        "Toby"
+      ],
+      "e6": [
+        "Asher",
+        "Bo",
+        "Camila",
+        "Toby"
+      ],
+      "e7": [
+        "Alma",
+        "Blake",
+        "Chidi",
+        "Toby"
+      ],
+      "e8": [
+        "Ada",
+        "Bram",
+        "Coral",
+        "Toby"
+      ],
+      "e9": [
+        "Aiden",
+        "Bella",
+        "Cass",
+        "Toby"
+      ],
+      "e10": [
+        "Astrid",
+        "Basil",
+        "Cora",
+        "Toby"
+      ]
+    },
     "examples": {
       "e1": [
         "T",
