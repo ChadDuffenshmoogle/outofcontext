@@ -44,6 +44,7 @@ const GAMES = {
         ],
       },
       anonymous: { type: 'bool', defaults: 'false' },
+      replay: { type: 'bool', defaults: 'true' },
     },
   },
   story: {
