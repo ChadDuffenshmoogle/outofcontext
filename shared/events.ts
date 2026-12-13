@@ -75,6 +75,8 @@ export const GAME_MESSAGE_TYPES = [
   'chain:react',
   'fixy:submit',
   'fixy:done',
+  'fixy:play',
+  'fixy:finish',
   'fixy:result',
   'story:line',
   'story:done',
