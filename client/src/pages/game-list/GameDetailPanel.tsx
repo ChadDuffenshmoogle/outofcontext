@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card/Card';
 import { configCopy, gameCopy, gameCopyList } from '@/lib/gameCopy';
 import { GameMetaRow } from './GameMetaRow';
 import { FixyPreview } from '@/games/fixy/FixyPreview';
+import { GameTitle } from '@/games/shared/GameTitle';
 
 export interface GameDetailPanelProps {
   /** The gameInfo key of the game being shown; selects its locale namespace. */
@@ -38,7 +39,7 @@ export function GameDetailPanel({ gameKey, meta }: GameDetailPanelProps) {
     <div data-game-detail={gameKey} className="flex flex-col gap-6">
       <header className="text-center">
         <h2 className="font-display text-4xl leading-tight text-text">
-          {gameCopy(i18n, gameKey, 'title')}
+          <GameTitle gameKey={gameKey} />
         </h2>
         {subtitle && <p className="mt-1 font-sans italic text-text-muted">{subtitle}</p>}
         <p className="mx-auto mt-3 max-w-2xl text-text">{gameCopy(i18n, gameKey, 'description')}</p>
