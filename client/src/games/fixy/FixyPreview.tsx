@@ -4,11 +4,18 @@ import { Divider } from '@/components/ui/Divider/Divider';
 import type { FixyAuthoredSegment } from '@shared/games/fixy';
 import { AnimatedStory } from './AnimatedStory';
 
-interface PreviewSegment {
-  text: string;
-  author: number;
-  round: number;
-}
+/**
+ * Who wrote each piece of the example story, and in which round. The words themselves live in the
+ * locale file (`preview.segments`, same order); only the structure lives here.
+ */
+const PREVIEW_SHAPE: { author: number; round: number }[] = [
+  { author: 0, round: 0 },
+  { author: 2, round: 2 },
+  { author: 0, round: 0 },
+  { author: 1, round: 1 },
+  { author: 3, round: 3 },
+  { author: 0, round: 0 },
+];
 
 const STEP_MS = 3200;
 const HOLD_MS = 3500;
@@ -21,11 +28,16 @@ const HOLD_MS = 3500;
 export function FixyPreview() {
   const { t } = useTranslation('game-fixy');
   const names = t('preview.names', { returnObjects: true }) as string[];
-  const raw = t('preview.segments', { returnObjects: true }) as PreviewSegment[];
+  const texts = t('preview.segments', { returnObjects: true }) as string[];
 
   const segments: FixyAuthoredSegment[] = useMemo(
-    () => raw.map((s) => ({ text: s.text, author: `preview-${s.author}`, round: s.round })),
-    [raw],
+    () =>
+      PREVIEW_SHAPE.map((shape, i) => ({
+        text: texts[i] ?? '',
+        author: `preview-${shape.author}`,
+        round: shape.round,
+      })),
+    [texts],
   );
   const nameTable = useMemo(
     () => Object.fromEntries(names.map((n, i) => [`preview-${i}`, n])),
