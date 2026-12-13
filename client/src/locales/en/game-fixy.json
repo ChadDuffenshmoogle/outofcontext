@@ -153,6 +153,36 @@
         "Basil",
         "Cora",
         "Toby"
+      ],
+      "e11": [
+        "Ari",
+        "Beatrix",
+        "Cosmo",
+        "Toby"
+      ],
+      "e12": [
+        "Aurelio",
+        "Brigid",
+        "Cyril",
+        "Toby"
+      ],
+      "e13": [
+        "Amara",
+        "Bodhi",
+        "Coco",
+        "Toby"
+      ],
+      "e14": [
+        "Abel",
+        "Brynn",
+        "Calla",
+        "Toby"
+      ],
+      "e15": [
+        "Ansel",
+        "Birdie",
+        "Cato",
+        "Toby"
       ]
     },
     "examples": {
@@ -406,7 +436,65 @@
         "et; his son Toby was getting good at ma",
         "ny things; the janitor felt a sudden warm",
         "th."
+      ],
+      "e11": [
+        "The baker woke at three",
+        ", the oven ticking",
+        ". She shaped forty loaves",
+        " of warm rye",
+        " and left one on the st",
+        "one stoop, where the snow lay de",
+        "ep, for no one.",
+        " i ate it. sorry no one :( it was GOOD tho"
+      ],
+      "e12": [
+        "The tailor measured the stranger",
+        " in the grey wool coat",
+        " twice",
+        ", tape cold against her fingers",
+        ". Both numbers were wr",
+        "itten in chalk, and both were too l",
+        "ong",
+        " (he was 7 feet tall?? i measured him too ;D )",
+        "."
+      ],
+      "e13": [
+        "The bell in the tower ra",
+        "n down the hill like a so",
+        "ng",
+        ", slow and bronze-heavy,",
+        " at midnight. Nobody had climbed the stairs",
+        ", soft with dust,",
+        " in forty ye",
+        "llowed winters, only st",
+        "ars",
+        " (and me. i climbed it. 10/10 cardio :D )",
+        "."
+      ],
+      "e14": [
+        "The greenhouse was locked",
+        ", its glass fogged and sweating",
+        ". Inside, one orchid",
+        " the color of bruised plums",
+        " had bloomed for a man who d",
+        "reamed of it and was bur",
+        "ied in March.",
+        " i watered it. with lemonade. it looks worse now :/"
+      ],
+      "e15": [
+        "The old man",
+        ", coat smelling of tobacco,",
+        " played chess al",
+        "ways with the wind, never with any",
+        "one in the park",
+        " under the dripping chestnuts",
+        ". He always lost",
+        " by a single move",
+        " (i played him once. i won. he cried. jk he didnt cry. i did :( )",
+        "."
       ]
-    }
+    },
+    "pause": "Pause example",
+    "resume": "Play example"
   }
 }
