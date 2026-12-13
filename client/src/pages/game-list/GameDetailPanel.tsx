@@ -4,6 +4,7 @@ import type { GameMeta } from '@shared/types';
 import { Card } from '@/components/ui/Card/Card';
 import { configCopy, gameCopy, gameCopyList } from '@/lib/gameCopy';
 import { GameMetaRow } from './GameMetaRow';
+import { FixyPreview } from '@/games/fixy/FixyPreview';
 
 export interface GameDetailPanelProps {
   /** The gameInfo key of the game being shown; selects its locale namespace. */
@@ -41,6 +42,11 @@ export function GameDetailPanel({ gameKey, meta }: GameDetailPanelProps) {
         </h2>
         {subtitle && <p className="mt-1 font-sans italic text-text-muted">{subtitle}</p>}
         <p className="mx-auto mt-3 max-w-2xl text-text">{gameCopy(i18n, gameKey, 'description')}</p>
+        {gameKey === 'fixy' && (
+          <div className="mx-auto mt-4 max-w-2xl">
+            <FixyPreview />
+          </div>
+        )}
         <GameMetaRow
           gameKey={gameKey}
           meta={meta}
