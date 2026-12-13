@@ -11,6 +11,8 @@ export interface FixyConfig {
   /** Max characters added per turn. Never above 500. */
   charLimit: number;
   anonymous: boolean;
+  /** Replay each story with an animation, one at a time when the host presses Play. */
+  replay: boolean;
 }
 
 /** One piece of story text, as shown while editing. `fresh` = added since you last saw this story. */
@@ -42,8 +44,15 @@ export interface FixyReveal {
   round: number;
   /** How long this step lasts, in ms, so clients can pace the typing animation. */
   stepMs: number;
-  /** True on the last step of a story: the finished story is on screen. */
-  complete: boolean;
+  /**
+   * ready: waiting for the host to press Play (the story stays hidden).
+   * playing: animating `round`.
+   * complete: the finished story is on screen, waiting for the host to play the next one.
+   */
+  status: 'ready' | 'playing' | 'complete';
+  /** Who can press Play: the host's player id, or '' when the host is away and anyone may. */
+  host: string;
+  /** Empty while `ready`, so nobody sees a story before it plays. */
   segments: FixyAuthoredSegment[];
 }
 
