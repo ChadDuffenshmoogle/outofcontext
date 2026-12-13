@@ -5,39 +5,54 @@ import type { FixyAuthoredSegment } from '@shared/games/fixy';
 import { AnimatedStory } from './AnimatedStory';
 
 /**
- * Who wrote each piece of the example story, and in which round. The words themselves live in the
- * locale file (`preview.segments`, same order); only the structure lives here.
+ * The round of each piece of each example story, in order. Player N writes round N, so this also
+ * says who wrote it. The words live in the locale file (`preview.examples.e1` ... `e10`, same order).
  */
-const PREVIEW_SHAPE: { author: number; round: number }[] = [
-  { author: 0, round: 0 },
-  { author: 2, round: 2 },
-  { author: 0, round: 0 },
-  { author: 1, round: 1 },
-  { author: 3, round: 3 },
-  { author: 0, round: 0 },
+const EXAMPLE_ROUNDS: number[][] = [
+  [0, 2, 0, 1, 0, 3],
+  [0, 2, 0, 1, 0, 3],
+  [0, 2, 0, 1, 0, 3],
+  [0, 1, 2, 1, 3],
+  [0, 1, 0, 2, 3, 2],
+  [0, 1, 2, 1, 3],
+  [0, 1, 2, 1, 3],
+  [0, 2, 0, 1, 3, 1],
+  [0, 1, 2, 1, 3],
+  [0, 1, 2, 1, 3],
 ];
+
+function pickExample(previous: number): number {
+  if (EXAMPLE_ROUNDS.length < 2) return 0;
+  let next = previous;
+  while (next === previous) next = Math.floor(Math.random() * EXAMPLE_ROUNDS.length);
+  return next;
+}
 
 const STEP_MS = 3200;
 const HOLD_MS = 3500;
 
 /**
- * A looping example of the end-of-game replay, shown in the lobby: four made-up players build one
- * story over four rounds, including an insertion in the middle of a word. Runs entirely on this
+ * A looping example of the end-of-game replay, shown in the lobby and on the game list: four made-up
+ * players build one of ten short stories over four rounds, some with an insertion mid-word. Runs entirely on this
  * screen; nothing is sent to the server.
  */
 export function FixyPreview() {
   const { t } = useTranslation('game-fixy');
   const names = t('preview.names', { returnObjects: true }) as string[];
-  const texts = t('preview.segments', { returnObjects: true }) as string[];
+  // A random example on every loop, never the same one twice in a row.
+  const [example, setExample] = useState(() => pickExample(-1));
+  const texts = t(`preview.examples.e${example + 1}` as 'preview.examples.e1', {
+    returnObjects: true,
+  }) as string[];
 
   const segments: FixyAuthoredSegment[] = useMemo(
     () =>
-      PREVIEW_SHAPE.map((shape, i) => ({
+      EXAMPLE_ROUNDS[example].map((round, i) => ({
         text: texts[i] ?? '',
-        author: `preview-${shape.author}`,
-        round: shape.round,
+        author: `preview-${round}`,
+        round,
       })),
-    [texts],
+    [example, texts],
   );
   const nameTable = useMemo(
     () => Object.fromEntries(names.map((n, i) => [`preview-${i}`, n])),
@@ -54,6 +69,7 @@ export function FixyPreview() {
       if (round >= lastRound) {
         setRound(0);
         setLoop((n) => n + 1);
+        setExample((e) => pickExample(e));
       } else {
         setRound(round + 1);
       }
