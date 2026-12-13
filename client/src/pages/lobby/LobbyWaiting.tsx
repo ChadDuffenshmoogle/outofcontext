@@ -17,6 +17,7 @@ import { StartGameButton } from './StartGameButton';
 import { LobbyPlayerList } from './LobbyPlayerList';
 import { GAME_COLUMN_DESKTOP, LOBBY_COLUMN } from './layout';
 import { invalidConfig } from './configUtils';
+import { GameTitle } from '@/games/shared/GameTitle';
 
 export interface LobbyWaitingProps {
   lobbyInfo: LobbyInfo;
@@ -42,7 +43,7 @@ export function LobbyWaiting({ lobbyInfo, playerId, code }: LobbyWaitingProps) {
 
   const gameMeta = GAMES[lobbyInfo.game as keyof typeof GAMES] as GameMeta | undefined;
   const playerCount = lobbyInfo.players.length;
-  const title = gameMeta ? gameCopy(i18n, lobbyInfo.game, 'title') : t('noGame.title');
+  const title = gameMeta ? <GameTitle gameKey={lobbyInfo.game} /> : t('noGame.title');
   const subtitle = gameMeta ? gameCopy(i18n, lobbyInfo.game, 'subtitle') : t('noGame.subtitle');
 
   const heading = <MenuLayout className="mb-0 max-w-none" title={title} subtitle={subtitle} />;
