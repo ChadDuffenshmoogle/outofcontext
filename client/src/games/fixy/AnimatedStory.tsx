@@ -24,6 +24,8 @@ export interface AnimatedStoryProps {
   playing: boolean;
   /** How long this step lasts; typing always finishes well inside it. */
   stepMs: number;
+  /** Type at this fixed pace instead of fitting the typing into the step (for near-real-time replays). */
+  msPerChar?: number;
   /** Changes whenever a new step starts, which restarts the typing. */
   stepKey: string;
   nameTable: Record<string, string>;
@@ -38,6 +40,7 @@ export function AnimatedStory({
   round,
   playing,
   stepMs,
+  msPerChar,
   stepKey,
   nameTable,
 }: AnimatedStoryProps) {
@@ -48,7 +51,9 @@ export function AnimatedStory({
         : 0,
     [segments, round, playing],
   );
-  const typingMs = Math.max(600, Math.min(newChars * 30, stepMs * 0.6));
+  const typingMs = msPerChar
+    ? Math.max(600, newChars * msPerChar)
+    : Math.max(600, Math.min(newChars * 30, stepMs * 0.6));
 
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
