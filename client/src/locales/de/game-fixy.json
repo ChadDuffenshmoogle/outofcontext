@@ -54,43 +54,22 @@
     "numRounds": {
       "name": "Rounds",
       "text": "Rounds",
-      "info": "How many turns each story gets. Up to the number of players, nobody sees a story twice, so the ending is a surprise to everyone."
+      "info": "How many turns each story gets. Type any number - more rounds than players means stories come back around to you. Up to the number of players, nobody sees a story twice."
     },
     "timeLimit": {
-      "name": "Turn Time",
-      "text": "Time",
-      "info": "Base time per turn. Longer stories get 15 extra seconds per 500 characters for reading.",
-      "options": {
-        "none": "No Limit",
-        "sec30": "30 Seconds",
-        "min1": "1 Minute",
-        "min2": "2 Minutes",
-        "min3": "3 Minutes",
-        "min5": "5 Minutes"
-      }
+      "name": "Turn Time (seconds, 0 = no limit)",
+      "text": "Seconds",
+      "info": "Base seconds per turn. Longer stories get 15 extra seconds per 500 characters for reading."
     },
     "wordLimit": {
-      "name": "Word Limit",
+      "name": "Word Limit (0 = no limit)",
       "text": "Words",
-      "info": "Most words a player can add per turn",
-      "options": {
-        "none": "No Limit",
-        "w10": "10 Words",
-        "w25": "25 Words",
-        "w50": "50 Words",
-        "w100": "100 Words"
-      }
+      "info": "Most words a player can add per turn"
     },
     "charLimit": {
-      "name": "Character Limit",
+      "name": "Character Limit (max 500)",
       "text": "Characters",
-      "info": "Most characters a player can add per turn. Never more than 500.",
-      "options": {
-        "c100": "100",
-        "c200": "200",
-        "c300": "300",
-        "c500": "500"
-      }
+      "info": "Most characters a player can add per turn. Never more than 500."
     },
     "anonymous": {
       "name": "Hide Authors",
@@ -109,5 +88,47 @@
   "playNext": "Play Story {{index}}",
   "showAllStories": "Show All Stories",
   "skipToAll": "Skip to All Stories",
-  "waitingForHost": "Waiting for the host"
+  "waitingForHost": "Waiting for the host",
+  "preview": {
+    "title": "Example Replay",
+    "caption": "Four made-up players",
+    "names": [
+      "Ava",
+      "Ben",
+      "Cleo",
+      "Dev"
+    ],
+    "segments": [
+      {
+        "text": "The c",
+        "author": 0,
+        "round": 0
+      },
+      {
+        "text": "hocolate fountain th",
+        "author": 2,
+        "round": 2
+      },
+      {
+        "text": "at sat on the mat",
+        "author": 0,
+        "round": 0
+      },
+      {
+        "text": " and refused to apologize",
+        "author": 1,
+        "round": 1
+      },
+      {
+        "text": " was elected mayor",
+        "author": 3,
+        "round": 3
+      },
+      {
+        "text": ".",
+        "author": 0,
+        "round": 0
+      }
+    ]
+  }
 }
