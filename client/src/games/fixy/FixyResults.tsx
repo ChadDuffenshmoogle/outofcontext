@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button/Button';
 import { DoneReadingButton } from '@/games/shared/DoneReadingButton';
 import { ResultsViewer } from '@/games/shared/ResultsViewer';
 import type { FixyResultStory } from '@shared/games/fixy';
+import { AuthorLegend } from './AuthorLegend';
 import { authorsOf, authorTint } from './authorColors';
 
 export interface FixyResultsProps {
@@ -79,11 +80,7 @@ export function FixyResults({ stories, nameTable, isPlayer, isDone, onToggleDone
                     ))
                   : story.text}
               </p>
-              {showAuthors && authors.length > 0 && (
-                <p className="mt-2 text-sm text-text-muted">
-                  {authors.map((a) => nameTable[a] ?? t('anonymous')).join(', ')}
-                </p>
-              )}
+              {showAuthors && <AuthorLegend authors={authors} nameTable={nameTable} />}
             </div>
           );
         })}
