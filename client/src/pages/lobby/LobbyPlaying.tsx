@@ -11,6 +11,7 @@ import { useGame } from '@/hooks/useGame';
 import { gameCopy } from '@/lib/gameCopy';
 import { LobbyPlayerList } from './LobbyPlayerList';
 import { GAME_COLUMN_DESKTOP, LOBBY_COLUMN, RAIL_INSET } from './layout';
+import { GameTitle } from '@/games/shared/GameTitle';
 
 export interface LobbyPlayingProps {
   lobbyInfo: LobbyInfo;
@@ -35,7 +36,7 @@ export function LobbyPlaying({ lobbyInfo, playerId }: LobbyPlayingProps) {
   const heading = (
     <MenuLayout
       className="mb-0 max-w-none"
-      title={gameMeta ? gameCopy(i18n, lobbyInfo.game, 'title') : t('loading')}
+      title={gameMeta ? <GameTitle gameKey={lobbyInfo.game} /> : t('loading')}
       subtitle={gameMeta ? gameCopy(i18n, lobbyInfo.game, 'subtitle') : undefined}
     />
   );
