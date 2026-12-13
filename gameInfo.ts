@@ -12,37 +12,13 @@ const GAMES = {
   fixy: {
     config: {
       players: { type: 'int', min: 2, max: 64, defaults: '#numPlayers' },
-      numRounds: { type: 'int', min: 2, max: 64, defaults: '#numPlayers' },
-      timeLimit: {
-        type: 'list', defaults: 'min2',
-        options: [
-          { name: 'none', value: 0 },
-          { name: 'sec30', value: 30 },
-          { name: 'min1', value: 60 },
-          { name: 'min2', value: 120 },
-          { name: 'min3', value: 180 },
-          { name: 'min5', value: 300 },
-        ],
-      },
-      wordLimit: {
-        type: 'list', defaults: 'none',
-        options: [
-          { name: 'none', value: 0 },
-          { name: 'w10', value: 10 },
-          { name: 'w25', value: 25 },
-          { name: 'w50', value: 50 },
-          { name: 'w100', value: 100 },
-        ],
-      },
-      charLimit: {
-        type: 'list', defaults: 'c500',
-        options: [
-          { name: 'c100', value: 100 },
-          { name: 'c200', value: 200 },
-          { name: 'c300', value: 300 },
-          { name: 'c500', value: 500 },
-        ],
-      },
+      numRounds: { type: 'int', min: 1, max: 100, defaults: '#numPlayers' },
+      // Seconds per turn; 0 = untimed.
+      timeLimit: { type: 'int', min: 0, max: 1800, defaults: 120 },
+      // Words per turn; 0 = no word limit.
+      wordLimit: { type: 'int', min: 0, max: 500, defaults: 0 },
+      // Characters per turn; the server never allows more than 500.
+      charLimit: { type: 'int', min: 1, max: 500, defaults: 500 },
       anonymous: { type: 'bool', defaults: 'false' },
       replay: { type: 'bool', defaults: 'true' },
     },
