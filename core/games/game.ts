@@ -32,6 +32,8 @@ export interface ResolvedGameConfig {
   charLimit: number;
   contextLen: number;
   anonymous: boolean;
+  /** Fixy Raconteur: replay each story with an animation the host starts, before the results. */
+  replay: boolean;
   colors: boolean;
   battleRoyale: boolean;
   timeLimit: number;
