@@ -35,7 +35,15 @@ export default function FixyGame() {
 
   let body: ReactNode;
   if (gameState?.fixyReveal) {
-    body = <FixyReveal reveal={gameState.fixyReveal} nameTable={nameTable} />;
+    body = (
+      <FixyReveal
+        reveal={gameState.fixyReveal}
+        nameTable={nameTable}
+        myId={player?.id ?? ''}
+        onPlay={() => sendGameMessage('fixy:play', null)}
+        onFinish={() => sendGameMessage('fixy:finish', null)}
+      />
+    );
   } else if (state === 'EDITING' && player?.segments) {
     body = (
       <FixyEditor
