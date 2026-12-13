@@ -26,6 +26,8 @@ export interface AnimatedStoryProps {
   stepMs: number;
   /** Type at this fixed pace instead of fitting the typing into the step (for near-real-time replays). */
   msPerChar?: number;
+  /** Freeze the typing where it is (the example's pause button). */
+  paused?: boolean;
   /** Changes whenever a new step starts, which restarts the typing. */
   stepKey: string;
   nameTable: Record<string, string>;
@@ -41,6 +43,7 @@ export function AnimatedStory({
   playing,
   stepMs,
   msPerChar,
+  paused = false,
   stepKey,
   nameTable,
 }: AnimatedStoryProps) {
@@ -55,23 +58,17 @@ export function AnimatedStory({
     ? Math.max(600, newChars * msPerChar)
     : Math.max(600, Math.min(newChars * 30, stepMs * 0.6));
 
-  const [startedAt, setStartedAt] = useState(() => Date.now());
-  const [now, setNow] = useState(() => Date.now());
+  // Typing time counts in small ticks rather than from a start timestamp, so it can simply stop
+  // counting while paused and carry on from the same spot.
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => setElapsed(0), [stepKey]);
   useEffect(() => {
-    const start = Date.now();
-    setStartedAt(start);
-    setNow(start);
-    if (!newChars) return;
-    const id = setInterval(() => {
-      setNow(Date.now());
-      if (Date.now() - start > typingMs) clearInterval(id);
-    }, 30);
-    return () => clearInterval(id);
-  }, [stepKey, typingMs, newChars]);
+    if (!newChars || paused || elapsed > typingMs) return;
+    const id = setTimeout(() => setElapsed((e) => e + 30), 30);
+    return () => clearTimeout(id);
+  }, [newChars, paused, elapsed, typingMs]);
 
-  const typed = newChars
-    ? Math.min(newChars, Math.floor(((now - startedAt) / typingMs) * newChars))
-    : 0;
+  const typed = newChars ? Math.min(newChars, Math.floor((elapsed / typingMs) * newChars)) : 0;
   const authors = authorsOf(segments);
   const order = colorOrder(nameTable, segments);
 
