@@ -122,6 +122,11 @@ e2e/                     # Playwright flows + per-game specs
 | redacted | Redacted | Write -> tamper -> repair cycle | 4-256 |
 | recipe | Hodgepodge | Collaborative recipe with ITEM placeholders | 2-256 |
 | assassin | Wurderer | Word assassination (in-person, web setup only) | 2-256 |
+| fixy | Fixy Raconteur | Insert anywhere in rotating stories; host-run synced replay | 2-64 |
+
+**Fixy Raconteur** is this fork's own game. Its design and the owner's preferences (replay,
+colours, example stories and their writing rules) are in `docs/fixy-raconteur.md`; read it before
+changing anything under `fixy`.
 
 ## tRPC Procedures
 
