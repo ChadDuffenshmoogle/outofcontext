@@ -5,7 +5,7 @@ import { DoneReadingButton } from '@/games/shared/DoneReadingButton';
 import { ResultsViewer } from '@/games/shared/ResultsViewer';
 import type { FixyResultStory } from '@shared/games/fixy';
 import { AuthorLegend } from './AuthorLegend';
-import { authorsOf, authorTint } from './authorColors';
+import { authorsOf, authorTint, colorOrder } from './authorColors';
 
 export interface FixyResultsProps {
   stories: FixyResultStory[];
@@ -58,6 +58,7 @@ export function FixyResults({ stories, nameTable, isPlayer, isDone, onToggleDone
       <ResultsViewer title={t('storiesTitle')}>
         {stories.map((story, i) => {
           const authors = authorsOf(story.segments);
+          const order = colorOrder(nameTable, story.segments);
           return (
             <div key={i} className="mb-5 rounded-md border border-border bg-surface p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
@@ -73,14 +74,14 @@ export function FixyResults({ stories, nameTable, isPlayer, isDone, onToggleDone
                         key={j}
                         title={nameTable[seg.author] ?? ''}
                         className="rounded-sm"
-                        style={{ backgroundColor: authorTint(authors.indexOf(seg.author)) }}
+                        style={{ backgroundColor: authorTint(order.indexOf(seg.author)) }}
                       >
                         {seg.text}
                       </span>
                     ))
                   : story.text}
               </p>
-              {showAuthors && <AuthorLegend authors={authors} nameTable={nameTable} />}
+              {showAuthors && <AuthorLegend authors={authors} order={order} nameTable={nameTable} />}
             </div>
           );
         })}
