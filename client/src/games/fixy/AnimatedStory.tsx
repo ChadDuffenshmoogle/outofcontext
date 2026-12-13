@@ -3,6 +3,16 @@ import type { FixyAuthoredSegment } from '@shared/games/fixy';
 import { AuthorLegend } from './AuthorLegend';
 import { authorsOf, authorTint } from './authorColors';
 
+/** A thin text caret that blinks on and off. */
+function Caret() {
+  return (
+    <span
+      aria-hidden
+      className="mx-px inline-block h-[1.1em] w-[2px] animate-[ooc-caret-blink_1s_infinite] bg-text align-[-0.2em]"
+    />
+  );
+}
+
 export interface AnimatedStoryProps {
   /** Everything up to and including `round`. */
   segments: FixyAuthoredSegment[];
@@ -57,6 +67,20 @@ export function AnimatedStory({
     : 0;
   const authors = authorsOf(segments);
 
+  // The caret sits where typing is happening: in the first new piece not fully typed yet, or after
+  // the last new piece once everything is typed. It keeps blinking there until the step ends.
+  const newIndices = segments.flatMap((s, i) => (playing && s.round === round ? [i] : []));
+  let caretAt = -1;
+  let remaining = typed;
+  for (const i of newIndices) {
+    if (remaining < segments[i].text.length) {
+      caretAt = i;
+      break;
+    }
+    remaining -= segments[i].text.length;
+  }
+  if (caretAt < 0 && newIndices.length) caretAt = newIndices[newIndices.length - 1];
+
   let budget = typed;
   const pieces = segments.map((s, i) => {
     const isNew = playing && s.round === round;
@@ -73,6 +97,7 @@ export function AnimatedStory({
         style={authorIndex >= 0 ? { backgroundColor: authorTint(authorIndex) } : undefined}
       >
         {text}
+        {i === caretAt && <Caret />}
       </span>
     );
   });
@@ -81,9 +106,6 @@ export function AnimatedStory({
     <>
       <div className="story-body whitespace-pre-wrap break-words rounded-md border border-border bg-surface p-4 text-[18px] leading-[1.65] [overflow-wrap:anywhere]">
         {pieces}
-        {typed < newChars && (
-          <span className="ml-0.5 inline-block h-[1em] w-[0.5em] animate-pulse bg-text/60 align-[-0.15em]" />
-        )}
       </div>
       <AuthorLegend authors={authors} nameTable={nameTable} />
     </>
