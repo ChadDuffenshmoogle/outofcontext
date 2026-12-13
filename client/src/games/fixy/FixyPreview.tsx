@@ -19,10 +19,11 @@ const EXAMPLE_ROUNDS: number[][] = [
   [0, 1, 0, 2, 0, 0, 3, 0],
   [0, 2, 0, 0, 1, 3, 0, 3],
   [
-    1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 1, 0, 3, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
-    1, 0, 1, 0, 1, 0, 3, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0,
-    1, 0, 1, 0, 1, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0,
-    2, 0, 2, 0, 2, 0, 3, 0, 2, 0, 2, 0, 2, 0,
+    1, 2, 1, 2, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 2, 0, 1, 0, 1, 0, 1, 3, 1, 3, 0, 1, 0, 2, 0, 1, 0, 1,
+    0, 1, 0, 1, 2, 0, 1, 0, 1, 0, 1, 0, 1, 2, 1, 2, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+    0, 1, 2, 0, 1, 3, 0, 1, 2, 0, 1, 0, 1, 0, 2, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 2, 1, 2,
+    0, 1, 0, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0, 1, 0, 1, 2, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 2, 1, 2,
+    0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
   ],
 ];
 
@@ -45,7 +46,8 @@ const HOLD_MS = 3500;
 
 /**
  * A looping example of the end-of-game replay, shown in the lobby and on the game list: four made-up
- * players build one of ten short stories over four rounds. Nothing is a plain append: the second
+ * players build one of ten short stories over four rounds. Each writes in a slightly different
+ * professional voice: A plain and spare, B rich in sensory detail, C lyrical; Toby is Toby. Nothing is a plain append: the second
  * player inserts mid-sentence, every insertion by the third
  * splits a word apart (so the same result could not be made by typing at a word edge), sometimes
  * several at once, and the fourth (always Toby) adds his messy,
