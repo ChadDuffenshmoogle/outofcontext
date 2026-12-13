@@ -40,14 +40,14 @@ interface FixySaveBlob {
   round: number;
   turns: Record<string, Turn>;
   lastSeen: Record<string, number>[];
-  revealStep: number;
+  revealStory: number;
+  revealStatus: FixyReveal['status'];
   finishedReading: Record<string, boolean>;
 }
 
 interface RevealStep {
   story: number;
   round: number;
-  complete: boolean;
   ms: number;
 }
 
@@ -122,10 +122,12 @@ export class Fixy extends Game {
   turns: Record<string, Turn> = {};
   /** Per story: the last round each player wrote in it. */
   lastSeen: Record<string, number>[] = [];
+  /** Which shown story the reveal is on, whether it is waiting, animating or finished, and which step. */
+  revealStory = 0;
+  revealStatus: FixyReveal['status'] = 'ready';
   revealStep = 0;
   finishedReading: Record<string, boolean> = {};
   private timer: ReturnType<typeof setTimeout> | null = null;
-  private steps: RevealStep[] | null = null;
 
   constructor(lobby: Lobby, config: ResolvedGameConfig, players: string[]) {
     super(lobby, config, players);
@@ -148,7 +150,8 @@ export class Fixy extends Game {
       round: this.round,
       turns: this.turns,
       lastSeen: this.lastSeen,
-      revealStep: this.revealStep,
+      revealStory: this.revealStory,
+      revealStatus: this.revealStatus,
       finishedReading: this.finishedReading,
     };
     return blob;
@@ -169,11 +172,9 @@ export class Fixy extends Game {
     if (this.phase === 'WRITING') {
       this.armRoundTimer();
     } else if (this.phase === 'REVEAL') {
-      // Restart the current story's replay from its first step, so nobody joins it halfway.
-      const steps = this.revealSteps();
-      const current = steps[Math.min(b.revealStep, steps.length - 1)]?.story ?? 0;
-      this.revealStep = Math.max(0, steps.findIndex((s) => s.story === current));
-      this.playRevealStep();
+      // A replay cut off by a restart goes back to its Play screen; the host just presses Play again.
+      this.revealStory = b.revealStory ?? 0;
+      this.revealStatus = b.revealStatus === 'complete' ? 'complete' : 'ready';
     }
   }
 
@@ -282,39 +283,77 @@ export class Fixy extends Game {
 
   // ----- Reveal ---------------------------------------------------------------------------------
 
-  private revealSteps(): RevealStep[] {
-    if (this.steps) return this.steps;
-    const steps: RevealStep[] = [];
-    this.stories.forEach((story, index) => {
-      const rounds = _.uniq(story.segments.map((s) => s.round)).sort((a, b) => a - b);
-      rounds.forEach((round, i) => {
-        const chars = _.sumBy(
-          story.segments.filter((s) => s.round === round),
-          (s) => s.text.length,
-        );
-        let ms = _.clamp(1500 + chars * 35, 2500, 10000);
-        if (i === 0) ms += 1500; // a beat to read the "Story X of Y" title
-        const complete = i === rounds.length - 1;
-        if (complete) ms += 4000; // hold the finished story on screen
-        steps.push({ story: index, round, complete, ms });
-      });
-    });
-    this.steps = steps;
-    return steps;
+  /** Indices of the stories that have any text (an empty story is never shown). */
+  private shownStories(): number[] {
+    return this.stories.map((s, i) => (s.segments.length ? i : -1)).filter((i) => i >= 0);
   }
 
+  /** The animation steps for one story: one per round that added something to it. */
+  private stepsFor(story: number): RevealStep[] {
+    const segments = this.stories[story].segments;
+    const rounds = _.uniq(segments.map((s) => s.round)).sort((a, b) => a - b);
+    return rounds.map((round) => {
+      const chars = _.sumBy(
+        segments.filter((s) => s.round === round),
+        (s) => s.text.length,
+      );
+      return { story, round, ms: _.clamp(1500 + chars * 35, 2500, 10000) };
+    });
+  }
+
+  /** Writing is over: either show the first story's Play screen, or go straight to the results. */
   private startReveal(): void {
     this.clearTimer();
-    this.phase = 'REVEAL';
     this.turns = {};
+    if (!this.config.replay || !this.shownStories().length) {
+      this.finishReveal();
+      return;
+    }
+    this.phase = 'REVEAL';
+    this.revealStory = 0;
+    this.revealStatus = 'ready';
+    this.revealStep = 0;
+    this.sendGameInfo();
+  }
+
+  private finishReveal(): void {
+    this.clearTimer();
+    this.phase = 'DONE';
+    this.sendGameInfo();
+  }
+
+  /** The host, or anyone if the host is not a connected player (so the reveal can never get stuck). */
+  private host(): string {
+    const admin = this.lobby.admin;
+    return this.connectedPlayers().includes(admin) ? admin : '';
+  }
+
+  private canControl(pid: string): boolean {
+    const host = this.host();
+    return host ? pid === host : this.connectedPlayers().includes(pid);
+  }
+
+  /** Play: start the current story, or move on to the next one and start it. */
+  private handlePlay(pid: string): void {
+    if (this.phase !== 'REVEAL' || !this.canControl(pid)) return;
+    if (this.revealStatus === 'playing') return;
+    if (this.revealStatus === 'complete') {
+      if (this.revealStory + 1 >= this.shownStories().length) {
+        this.finishReveal();
+        return;
+      }
+      this.revealStory++;
+    }
+    this.revealStatus = 'playing';
     this.revealStep = 0;
     this.playRevealStep();
   }
 
   private playRevealStep(): void {
-    const step = this.revealSteps()[this.revealStep];
+    const story = this.shownStories()[this.revealStory];
+    const step = this.stepsFor(story)[this.revealStep];
     if (!step) {
-      this.phase = 'DONE';
+      this.revealStatus = 'complete';
       this.sendGameInfo();
       return;
     }
@@ -327,20 +366,28 @@ export class Fixy extends Game {
   }
 
   private currentReveal(): FixyReveal | undefined {
-    const step = this.phase === 'REVEAL' ? this.revealSteps()[this.revealStep] : undefined;
-    if (!step) return undefined;
-    const storiesWithText = this.stories
-      .map((s, i) => (s.segments.length ? i : -1))
-      .filter((i) => i >= 0);
+    if (this.phase !== 'REVEAL') return undefined;
+    const shown = this.shownStories();
+    const story = shown[this.revealStory];
+    if (story === undefined) return undefined;
+    const steps = this.stepsFor(story);
+    const segments = this.authored(this.stories[story].segments);
+    const base = {
+      storyIndex: this.revealStory,
+      totalStories: shown.length,
+      status: this.revealStatus,
+      host: this.host(),
+    };
+    if (this.revealStatus === 'ready') return { ...base, round: 0, stepMs: 0, segments: [] };
+    if (this.revealStatus === 'complete') {
+      return { ...base, round: steps[steps.length - 1]?.round ?? 0, stepMs: 0, segments };
+    }
+    const step = steps[this.revealStep];
     return {
-      storyIndex: storiesWithText.indexOf(step.story),
-      totalStories: storiesWithText.length,
+      ...base,
       round: step.round,
       stepMs: step.ms,
-      complete: step.complete,
-      segments: this.authored(this.stories[step.story].segments).filter(
-        (s) => s.round <= step.round,
-      ),
+      segments: segments.filter((s) => s.round <= step.round),
     };
   }
 
@@ -385,6 +432,12 @@ export class Fixy extends Game {
     switch (type) {
       case 'fixy:submit':
         this.handleSubmit(pid, data);
+        break;
+      case 'fixy:play':
+        this.handlePlay(pid);
+        break;
+      case 'fixy:finish':
+        if (this.phase === 'REVEAL' && this.canControl(pid)) this.finishReveal();
         break;
       case 'fixy:result':
         if (this.phase === 'DONE') this.emitTo(pid, 'fixy:result', this.compileStories());
